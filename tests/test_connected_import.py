@@ -167,6 +167,9 @@ def test_connected_refuses_custom_map_and_overwrite_before_preview(hosted):
             args.append(option)
         code, output, _ = run(*args)
         assert code == 2 and json.loads(output)["errors"][0]["code"] == "unsupported_import_option"
+        if option is not None:
+            assert ("Run the import again without map= or --overwrite; connected GitHub imports "
+                    "always use the standard mapping.") in output
     assert fake.preview_calls == 0
 
 
