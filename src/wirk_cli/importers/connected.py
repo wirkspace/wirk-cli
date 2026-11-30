@@ -83,7 +83,7 @@ class Hosted:
     def check_options(self):
         if "map" in self.run.pairs or self.run.options.get("--overwrite"):
             raise Stop("connected GitHub imports do not support map= or --overwrite",
-                       "Use the website's connected import preview with its standard mapping.",
+                       "Run the import again without map= or --overwrite; connected GitHub imports always use the standard mapping.",
                        "unsupported_import_option")
         if any("/" not in name for name in self.run.selection):
             raise Stop("connected GitHub imports need explicit OWNER/REPO names",
